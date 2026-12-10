@@ -5,8 +5,8 @@
   Niemals den Service Role Key hier eintragen!
 */
 
-const SUPABASE_URL = https://jauxmuwvcplfnobqeaeh.supabase.co;
-const SUPABASE_PUBLISHABLE_KEY = sb_publishable_SQUzB3Bo1G8RaQD4wDTjPw_QdLSi4_s;
+const SUPABASE_URL = "https://jauxmuwvcplfnobqeaeh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SQUzB3Bo1G8RaQD4wDTjPw_QdLSi4_s";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Ladebildschirm
