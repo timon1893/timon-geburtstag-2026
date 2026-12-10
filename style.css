@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
   --bg: #101013;
   --surface: #19191e;
@@ -47,6 +45,8 @@ a {
   text-decoration: none;
 }
 
+/* LOADER */
+
 .page-loader {
   position: fixed;
   inset: 0;
@@ -81,6 +81,8 @@ a {
   0%, 100% { transform: rotate(0) scale(1); }
   50% { transform: rotate(180deg) scale(1.15); }
 }
+
+/* HEADER */
 
 .site-header {
   position: absolute;
@@ -123,6 +125,8 @@ a {
   padding-bottom: 5px;
 }
 
+/* HERO */
+
 .hero {
   min-height: 780px;
   height: 100vh;
@@ -147,8 +151,12 @@ a {
   top: 18%;
   border-radius: 50%;
   border: 1px solid rgba(215,173,101,.15);
-  box-shadow: 0 0 100px rgba(215,173,101,.06), inset 0 0 100px rgba(215,173,101,.04);
+  box-shadow: 0 0 100px rgba(215,173,101,.06),
+              inset 0 0 100px rgba(215,173,101,.04);
+  z-index: 1;
+  pointer-events: none;
 }
+
 .hero-video {
   position: absolute;
   inset: 0;
@@ -156,22 +164,19 @@ a {
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  opacity: 0.65;
+  opacity: .65;
 }
 
 .hero-overlay {
+  position: absolute;
+  inset: 0;
   z-index: 1;
   background: linear-gradient(
     90deg,
-    rgba(16, 16, 19, 0.88) 0%,
-    rgba(16, 16, 19, 0.48) 55%,
-    rgba(16, 16, 19, 0.25) 100%
+    rgba(16,16,19,.88) 0%,
+    rgba(16,16,19,.48) 55%,
+    rgba(16,16,19,.25) 100%
   );
-}
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(16,16,19,.9), transparent 90%);
 }
 
 .hero-content {
@@ -182,11 +187,18 @@ a {
 }
 
 @keyframes heroIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.eyebrow, .section-label {
+.eyebrow,
+.section-label {
   font-size: 10px;
   letter-spacing: 3px;
   color: var(--gold);
@@ -230,7 +242,7 @@ a {
 }
 
 .hero-date {
-  position: absolute;
+  position: relative;
   margin-top: 50px;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 13px;
@@ -244,9 +256,10 @@ a {
 
 .hero-decoration {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   opacity: .75;
   animation: float 6s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .decoration-one {
@@ -277,6 +290,8 @@ a {
   50% { translate: 0 -18px; }
 }
 
+/* GENERAL SECTIONS */
+
 .section {
   padding: 115px 10%;
   max-width: 1500px;
@@ -302,6 +317,8 @@ a {
   font-size: 15px;
 }
 
+/* INVITATION */
+
 .invitation-section {
   background: var(--bg);
 }
@@ -317,7 +334,7 @@ a {
   background: var(--surface);
   border: 1px solid rgba(255,255,255,.06);
   padding: 28px 20px;
-  min-height: 160px;
+  min-height: 175px;
   transition: .3s;
 }
 
@@ -339,8 +356,11 @@ a {
 
 .event-card h3 {
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
+
+/* COUNTDOWN */
 
 .countdown-section {
   text-align: center;
@@ -377,11 +397,14 @@ a {
   letter-spacing: 2px;
 }
 
+/* PLAYERS */
+
 .players-section {
   position: relative;
 }
 
-.players-placeholder, .rsvp-placeholder {
+.players-placeholder,
+.rsvp-placeholder {
   margin-top: 45px;
   padding: 65px 25px;
   text-align: center;
@@ -389,21 +412,26 @@ a {
   border: 1px solid rgba(215,173,101,.2);
 }
 
-.players-placeholder > span, .rsvp-placeholder > span {
+.players-placeholder > span,
+.rsvp-placeholder > span {
   font-size: 55px;
   color: var(--gold);
 }
 
-.players-placeholder p, .rsvp-placeholder p {
+.players-placeholder p,
+.rsvp-placeholder p {
   font-family: 'Space Grotesk', sans-serif;
   letter-spacing: 3px;
   margin: 20px 0 10px;
   font-weight: 700;
 }
 
-.players-placeholder small, .rsvp-placeholder small {
+.players-placeholder small,
+.rsvp-placeholder small {
   color: var(--muted);
 }
+
+/* MYSTERY DECK */
 
 .mystery-section {
   background:
@@ -456,6 +484,8 @@ a {
   letter-spacing: 3px;
 }
 
+/* GAME COLLECTION */
+
 .games-section {
   text-align: center;
 }
@@ -488,6 +518,8 @@ a {
   border-color: var(--gold);
 }
 
+/* RULES */
+
 .rules-section {
   background: #17171b;
   max-width: none;
@@ -500,22 +532,27 @@ a {
 
 .rule-list div {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 25px;
   padding: 23px 0;
   border-bottom: 1px solid rgba(255,255,255,.09);
 }
 
 .rule-list span {
+  flex: 0 0 25px;
   font-family: 'Space Grotesk', sans-serif;
   color: var(--gold);
   font-size: 13px;
+  padding-top: 2px;
 }
 
 .rule-list p {
   color: #d0cabe;
   font-size: 14px;
+  line-height: 1.7;
 }
+
+/* RSVP */
 
 .rsvp-section {
   text-align: center;
@@ -530,6 +567,8 @@ a {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* FOOTER */
 
 .site-footer {
   padding: 45px 7%;
@@ -552,6 +591,8 @@ a {
   font-size: 9px;
   letter-spacing: 2px;
 }
+
+/* TABLET */
 
 @media (max-width: 800px) {
   .hero {
@@ -602,6 +643,8 @@ a {
   }
 }
 
+/* SMARTPHONE */
+
 @media (max-width: 480px) {
   .site-header {
     height: 70px;
@@ -628,6 +671,12 @@ a {
     letter-spacing: -5px;
   }
 
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+  }
+
   .hero-description {
     font-size: 14px;
   }
@@ -642,7 +691,7 @@ a {
 
   .event-card {
     padding: 20px 14px;
-    min-height: 145px;
+    min-height: 150px;
   }
 
   .event-card h3 {
@@ -673,14 +722,23 @@ a {
 
   .rule-list p {
     font-size: 12px;
-    line-height: 1.6;
+    line-height: 1.7;
+  }
+
+  .mystery-card {
+    padding: 35px 22px;
   }
 }
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
 
-.hero-decoration {
-  z-index: 2;
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
