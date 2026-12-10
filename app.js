@@ -1,15 +1,21 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Startbildschirm ausblenden
+  // Ladebildschirm
   const loader = document.getElementById("pageLoader");
 
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      if (loader) {
+  function hideLoader() {
+    if (loader) {
+      setTimeout(() => {
         loader.classList.add("hidden");
-      }
-    }, 500);
-  });
+      }, 500);
+    }
+  }
+
+  if (document.readyState === "complete") {
+    hideLoader();
+  } else {
+    window.addEventListener("load", hideLoader, { once: true });
+  }
 
   // Countdown bis zum Geburtstag
   const eventDate = new Date(2026, 11, 22, 18, 0, 0).getTime();
@@ -20,7 +26,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const secondsElement = document.getElementById("seconds");
 
   function updateCountdown() {
-    const now = new Date().getTime();
+    if (
+      !daysElement ||
+      !hoursElement ||
+      !minutesElement ||
+      !secondsElement
+    ) {
+      return;
+    }
+
+    const now = Date.now();
     const distance = eventDate - now;
 
     if (distance <= 0) {
@@ -31,13 +46,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const days = Math.floor(
+      distance / (1000 * 60 * 60 * 24)
+    );
+
     const hours = Math.floor(
       (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
     );
+
     const minutes = Math.floor(
       (distance % (1000 * 60 * 60)) / (1000 * 60)
     );
+
     const seconds = Math.floor(
       (distance % (1000 * 60)) / 1000
     );
