@@ -178,49 +178,89 @@
       <h2>Ein paar Regeln.<br><span>Vielleicht.</span></h2>
 
       <div class="rule-list">
-        <div>
-          <span>01</span>
-          <p>Der Spaß steht an erster Stelle.</p>
-        </div>
-
-        <div>
-          <span>02</span>
-          <p>Diskussionen über Spielregeln sind ausdrücklich erlaubt.</p>
-        </div>
-
-        <div>
-          <span>03</span>
-          <p>Verlieren ist keine Schande (vor allem gegen Timon).</p>
-        </div>
-
-        <div>
-          <span>04</span>
-          <p>Absagen ist Verboten.</p>
-        </div>
-
-        <div>
-          <span>05</span>
-          <p>Um einen möglichst langen Spielspaß zu gewährleisten besteht die Möglichkeit bei Seicks zu übernachten. Bringt dafür einfach euer Zeug mit.</p>
-        </div>
+        <div><span>01</span><p>Der Spaß steht an erster Stelle.</p></div>
+        <div><span>02</span><p>Diskussionen über Spielregeln sind ausdrücklich erlaubt.</p></div>
+        <div><span>03</span><p>Verlieren ist keine Schande (vor allem gegen Timon).</p></div>
+        <div><span>04</span><p>Absagen ist Verboten.</p></div>
+        <div><span>05</span><p>Um einen möglichst langen Spielspaß zu gewährleisten besteht die Möglichkeit bei Seicks zu übernachten. Bringt dafür einfach euer Zeug mit.</p></div>
       </div>
     </section>
 
     <!-- RSVP -->
-    <section class="section rsvp-section">
+    <section class="section rsvp-section" id="rsvp">
       <div class="section-label">07 / YOUR MOVE</div>
 
       <h2>Bist du <span>dabei?</span></h2>
 
       <p class="section-intro">
-        Bestätige deine Teilnahme und gib an, ob du bei Seicks
-        übernachten möchtest. Deine persönliche Anmeldung
-        wird hier bald freigeschaltet.
+        Deine persönliche Einladung. Deine Entscheidung.
+        Und natürlich kannst du deine Angaben jederzeit ändern.
       </p>
 
-      <div class="rsvp-placeholder">
+      <div class="rsvp-placeholder" id="rsvpLoading">
         <span>♛</span>
         <p>READY TO PLAY?</p>
-        <small>Die persönliche Gästefreischaltung folgt.</small>
+        <small>Deine persönliche Anmeldung wird geladen ...</small>
+      </div>
+
+      <div class="rsvp-placeholder" id="rsvpNoInvite" hidden>
+        <span>♛</span>
+        <p>PRIVATE INVITATION</p>
+        <small>Bitte öffne deinen persönlichen Einladungslink, um dich anzumelden.</small>
+      </div>
+
+      <div class="rsvp-form-card" id="rsvpFormCard" hidden>
+        <div class="rsvp-welcome">
+          <span>YOUR PLAYER PROFILE</span>
+          <h3 id="guestName">Willkommen!</h3>
+          <p>Schön, dass du dabei bist. Wie sieht's aus?</p>
+        </div>
+
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label for="attendance">BIST DU DABEI?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="">Bitte auswählen ...</option>
+              <option value="yes">Ja, ich bin dabei!</option>
+              <option value="no">Nein, leider nicht.</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="overnightGroup">
+            <label>ÜBERNACHTUNG BEI SEICKS</label>
+            <div class="overnight-options">
+              <label class="choice-option">
+                <input type="radio" name="overnight" value="yes">
+                <span>Ja, ich bleibe über Nacht.</span>
+              </label>
+              <label class="choice-option">
+                <input type="radio" name="overnight" value="no" checked>
+                <span>Nein, ich fahre nach Hause.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvpMessage">NACHRICHT (OPTIONAL)</label>
+            <textarea
+              id="rsvpMessage"
+              name="message"
+              rows="4"
+              maxlength="1000"
+              placeholder="Noch etwas, das du loswerden möchtest?"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="rsvp-submit" id="rsvpSubmit">
+            ANMELDUNG SPEICHERN ↗
+          </button>
+
+          <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="rsvp-footnote">
+          Deine Angaben kannst du über diesen persönlichen Link jederzeit ändern.
+        </div>
       </div>
     </section>
   </main>
