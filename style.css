@@ -568,6 +568,170 @@ a {
   margin-right: auto;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.rsvp-form-card {
+  max-width: 650px;
+  margin: 45px auto 0;
+  padding: 42px;
+  text-align: left;
+  background:
+    radial-gradient(ellipse at top right, rgba(215,173,101,.09), transparent 45%),
+    linear-gradient(145deg, #202027, #17171b);
+  border: 1px solid rgba(215,173,101,.3);
+  box-shadow: 0 25px 80px rgba(0,0,0,.2);
+}
+
+.rsvp-welcome {
+  text-align: center;
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.rsvp-welcome > span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.rsvp-welcome h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.rsvp-welcome p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form-group {
+  margin-bottom: 27px;
+}
+
+.form-group > label {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 15px;
+  background: #111115;
+  color: var(--cream);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 0;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+
+.form-group select {
+  min-height: 50px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-group textarea::placeholder {
+  color: #777477;
+}
+
+.overnight-options {
+  display: grid;
+  gap: 10px;
+}
+
+.choice-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #111115;
+  border: 1px solid rgba(255,255,255,.1);
+  color: #d0cabe;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+
+.choice-option:has(input:checked) {
+  border-color: var(--gold);
+  color: var(--cream);
+}
+
+.choice-option input {
+  accent-color: var(--gold);
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.rsvp-submit {
+  width: 100%;
+  padding: 18px 22px;
+  background: var(--gold);
+  color: #17130e;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.rsvp-submit:hover {
+  background: var(--cream);
+  transform: translateY(-2px);
+}
+
+.rsvp-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+.rsvp-status {
+  min-height: 22px;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--green);
+}
+
+.rsvp-status.error {
+  color: var(--red);
+}
+
+.rsvp-footnote {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
 /* FOOTER */
 
 .site-footer {
@@ -727,6 +891,19 @@ a {
 
   .mystery-card {
     padding: 35px 22px;
+  }
+
+  .rsvp-form-card {
+    padding: 28px 20px;
+  }
+
+  .rsvp-welcome h3 {
+    font-size: 27px;
+  }
+
+  .choice-option {
+    font-size: 12px;
+    line-height: 1.5;
   }
 }
 
