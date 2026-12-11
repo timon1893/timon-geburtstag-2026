@@ -481,35 +481,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const mission = response.mission;
 
-      if (mission && mission.success === false) {
+      if (!mission || !mission.challenge) {
         throw new Error(
-          mission.error || "Es konnte keine Karte gezogen werden."
+          mission?.error || "Die gezogene Mission konnte nicht geladen werden."
         );
       }
 
-      if (!mission || !mission.challenge) {
-        throw new Error("Die gezogene Mission konnte nicht geladen werden.");
-      }
-
       const attempts = Number(mission.attempts) || 0;
+
+      // Die Edge Function entscheidet serverseitig,
+      // ob die dritte Karte automatisch angenommen wurde.
+      const autoAccepted =
+        response.auto_accepted === true ||
+        mission.auto_accepted === true;
 
       showMissionCard(
         slotNumber,
         mission.challenge,
         attempts,
-        false
+        autoAccepted
       );
 
-      // NEU:
-      // Beim dritten und letzten Ziehversuch wird die Karte
-      // automatisch angenommen und in Supabase gespeichert.
-      if (attempts >= 3) {
+      if (autoAccepted) {
         setMissionMessage(
           slotNumber,
-          "Das war deine letzte Chance! Deine Mission wird automatisch angenommen ..."
+          "Deine letzte Karte wurde automatisch angenommen. Diese Mission gehört jetzt dir!"
         );
-
-        await resolveMission(slotNumber, "accept", true);
       }
 
     } catch (error) {
@@ -575,7 +572,6 @@ document.addEventListener("DOMContentLoaded", () => {
           true
         );
 
-        // Besondere Meldung bei automatischer Annahme.
         if (automatic) {
           setMissionMessage(
             slotNumber,
