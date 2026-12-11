@@ -9,7 +9,10 @@ const SUPABASE_URL = "https://jauxmuwvcplfnobqeaeh.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SQUzB3Bo1G8RaQD4wDTjPw_QdLSi4_s";
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Ladebildschirm
+  // ==========================================
+  // LADEBILDSCHIRM
+  // ==========================================
+
   const loader = document.getElementById("pageLoader");
 
   function hideLoader() {
@@ -26,7 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("load", hideLoader, { once: true });
   }
 
-  // Countdown bis zum Geburtstag
+  // ==========================================
+  // COUNTDOWN
+  // ==========================================
+
   const eventDate = new Date(2026, 11, 22, 18, 0, 0).getTime();
 
   const daysElement = document.getElementById("days");
@@ -35,12 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const secondsElement = document.getElementById("seconds");
 
   function updateCountdown() {
-    if (
-      !daysElement ||
-      !hoursElement ||
-      !minutesElement ||
-      !secondsElement
-    ) {
+    if (!daysElement || !hoursElement || !minutesElement || !secondsElement) {
       return;
     }
 
@@ -74,7 +75,17 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // RSVP Elemente
+  // ==========================================
+  // EINLADUNGSCODE
+  // ==========================================
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const inviteToken = urlParams.get("invite");
+
+  // ==========================================
+  // RSVP ELEMENTE
+  // ==========================================
+
   const rsvpLoading = document.getElementById("rsvpLoading");
   const rsvpNoInvite = document.getElementById("rsvpNoInvite");
   const rsvpFormCard = document.getElementById("rsvpFormCard");
@@ -86,44 +97,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const submitButton = document.getElementById("rsvpSubmit");
   const statusElement = document.getElementById("rsvpStatus");
 
-  // Persönlichen Einladungscode aus der URL lesen
-  const urlParams = new URLSearchParams(window.location.search);
-  const inviteToken = urlParams.get("invite");
+  // ==========================================
+  // SUPABASE INITIALISIEREN
+  // ==========================================
 
-  function showStatus(message, isError = false) {
-    statusElement.textContent = message;
-    statusElement.classList.toggle("error", isError);
-  }
-
-  function showNoInvite() {
-    rsvpLoading.hidden = true;
-    rsvpFormCard.hidden = true;
-    rsvpNoInvite.hidden = false;
-  }
-
-  function showForm() {
-    rsvpLoading.hidden = true;
-    rsvpNoInvite.hidden = true;
-    rsvpFormCard.hidden = false;
-  }
-
-  function updateOvernightVisibility() {
-    const isAttending = attendanceInput.value === "yes";
-
-    overnightGroup.hidden = !isAttending;
-
-    if (!isAttending) {
-      const noOption = rsvpForm.querySelector(
-        'input[name="overnight"][value="no"]'
-      );
-
-      if (noOption) {
-        noOption.checked = true;
-      }
-    }
-  }
-
-  // Supabase initialisieren
   let supabaseClient = null;
 
   try {
@@ -141,7 +118,10 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("Supabase initialization failed:", error);
   }
 
-  // API-Aufruf an die Edge Function
+  // ==========================================
+  // API-AUFRUF
+  // ==========================================
+
   async function callBirthdayApi(payload) {
     if (!supabaseClient) {
       throw new Error(
@@ -177,10 +157,440 @@ document.addEventListener("DOMContentLoaded", () => {
       throw new Error(data.error);
     }
 
+    if (data && data.success === false) {
+      throw new Error(data.error || "Die Anfrage ist fehlgeschlagen.");
+    }
+
     return data;
   }
 
-  // Vorhandene Anmeldung laden
+  // ==========================================
+  // STATUSMELDUNGEN
+  // ==========================================
+
+  function showStatus(message, isError = false) {
+    if (!statusElement) return;
+
+    statusElement.textContent = message;
+    statusElement.classList.toggle("error", isError);
+  }
+
+  function showNoInvite() {
+    if (rsvpLoading) rsvpLoading.hidden = true;
+    if (rsvpFormCard) rsvpFormCard.hidden = true;
+    if (rsvpNoInvite) rsvpNoInvite.hidden = false;
+  }
+
+  function showForm() {
+    if (rsvpLoading) rsvpLoading.hidden = true;
+    if (rsvpNoInvite) rsvpNoInvite.hidden = true;
+    if (rsvpFormCard) rsvpFormCard.hidden = false;
+  }
+
+  // ==========================================
+  // ÜBERNACHTUNG
+  // ==========================================
+
+  function updateOvernightVisibility() {
+    if (!attendanceInput || !overnightGroup || !rsvpForm) return;
+
+    const isAttending = attendanceInput.value === "yes";
+
+    overnightGroup.hidden = !isAttending;
+
+    if (!isAttending) {
+      const noOption = rsvpForm.querySelector(
+        'input[name="overnight"][value="no"]'
+      );
+
+      if (noOption) {
+        noOption.checked = true;
+      }
+    }
+  }
+
+  // ==========================================
+  // MYSTERY DECK
+  // ==========================================
+
+  const mysterySection = document.getElementById("mysterySection");
+  const mysteryWelcome = document.getElementById("mystery-welcome");
+
+  const missionSlots = {
+    1: {
+      slot: document.getElementById("missionSlot1"),
+      status: document.getElementById("missionStatus1"),
+      card: document.getElementById("missionCard1"),
+      back: document.getElementById("missionBack1"),
+      front: document.getElementById("missionFront1"),
+      category: document.getElementById("missionCategory1"),
+      title: document.getElementById("missionTitle1"),
+      description: document.getElementById("missionDescription1"),
+      code: document.getElementById("missionCode1"),
+      attempts: document.getElementById("missionAttempts1"),
+      draw: document.getElementById("missionDraw1"),
+      actions: document.getElementById("missionActions1"),
+      reject: document.getElementById("missionReject1"),
+      accept: document.getElementById("missionAccept1"),
+      accepted: document.getElementById("missionAccepted1"),
+      message: document.getElementById("missionMessage1"),
+    },
+    2: {
+      slot: document.getElementById("missionSlot2"),
+      status: document.getElementById("missionStatus2"),
+      card: document.getElementById("missionCard2"),
+      back: document.getElementById("missionBack2"),
+      front: document.getElementById("missionFront2"),
+      category: document.getElementById("missionCategory2"),
+      title: document.getElementById("missionTitle2"),
+      description: document.getElementById("missionDescription2"),
+      code: document.getElementById("missionCode2"),
+      attempts: document.getElementById("missionAttempts2"),
+      draw: document.getElementById("missionDraw2"),
+      actions: document.getElementById("missionActions2"),
+      reject: document.getElementById("missionReject2"),
+      accept: document.getElementById("missionAccept2"),
+      accepted: document.getElementById("missionAccepted2"),
+      message: document.getElementById("missionMessage2"),
+    },
+  };
+
+  const missionState = {
+    1: { attempts: 0, challenge: null, accepted: false, pending: false },
+    2: { attempts: 0, challenge: null, accepted: false, pending: false },
+  };
+
+  function setMissionMessage(slotNumber, message, isError = false) {
+    const elements = missionSlots[slotNumber];
+    if (!elements || !elements.message) return;
+
+    elements.message.textContent = message || "";
+    elements.message.classList.toggle("error", isError);
+  }
+
+  function setMissionButtons(slotNumber, mode) {
+    const elements = missionSlots[slotNumber];
+    if (!elements) return;
+
+    if (elements.draw) {
+      elements.draw.hidden = mode !== "draw";
+      elements.draw.disabled = false;
+    }
+
+    if (elements.actions) {
+      elements.actions.hidden = mode !== "actions";
+    }
+
+    if (elements.accepted) {
+      elements.accepted.hidden = mode !== "accepted";
+    }
+
+    if (elements.reject) elements.reject.disabled = false;
+    if (elements.accept) elements.accept.disabled = false;
+  }
+
+  function showMissionCard(slotNumber, challenge, attempts, accepted = false) {
+    const elements = missionSlots[slotNumber];
+    if (!elements || !challenge) return;
+
+    missionState[slotNumber].challenge = challenge;
+    missionState[slotNumber].attempts = Number(attempts) || 0;
+    missionState[slotNumber].accepted = accepted;
+    missionState[slotNumber].pending = !accepted;
+
+    if (elements.card) elements.card.hidden = false;
+    if (elements.back) elements.back.hidden = true;
+    if (elements.front) elements.front.hidden = false;
+
+    if (elements.category) {
+      elements.category.textContent = challenge.category || "GEHEIME MISSION";
+    }
+
+    if (elements.title) {
+      elements.title.textContent = challenge.title || "Deine Mission";
+    }
+
+    if (elements.description) {
+      elements.description.textContent = challenge.description || "";
+    }
+
+    if (elements.code) {
+      elements.code.textContent = challenge.code || "";
+    }
+
+    if (elements.attempts) {
+      const remaining = Math.max(0, 3 - missionState[slotNumber].attempts);
+      elements.attempts.textContent = accepted
+        ? "MISSION GESICHERT"
+        : `${remaining} neue ${remaining === 1 ? "Chance" : "Chancen"} verfügbar`;
+    }
+
+    if (elements.status) {
+      elements.status.textContent = accepted
+        ? "MISSION ANGENOMMEN"
+        : "DEINE KARTE";
+    }
+
+    setMissionButtons(slotNumber, accepted ? "accepted" : "actions");
+    setMissionMessage(
+      slotNumber,
+      accepted
+        ? "Diese Mission gehört jetzt dir. Sie kann nicht mehr geändert werden."
+        : "Entscheide selbst: annehmen oder eine andere Karte ziehen."
+    );
+  }
+
+  function resetMissionSlot(slotNumber, attempts = 0) {
+    const elements = missionSlots[slotNumber];
+    if (!elements) return;
+
+    missionState[slotNumber] = {
+      attempts,
+      challenge: null,
+      accepted: false,
+      pending: false,
+    };
+
+    if (elements.card) elements.card.hidden = true;
+    if (elements.back) elements.back.hidden = false;
+    if (elements.front) elements.front.hidden = true;
+
+    if (elements.status) {
+      elements.status.textContent = "NOCH NICHT GEZOGEN";
+    }
+
+    if (elements.attempts) {
+      const remaining = Math.max(0, 3 - attempts);
+      elements.attempts.textContent =
+        `${remaining} ${remaining === 1 ? "Versuch" : "Versuche"} verfügbar`;
+    }
+
+    setMissionButtons(slotNumber, "draw");
+
+    if (elements.draw) {
+      elements.draw.textContent =
+        attempts > 0 ? "NEUE KARTE ZIEHEN" : "KARTE ZIEHEN";
+      elements.draw.disabled = attempts >= 3;
+    }
+
+    setMissionMessage(
+      slotNumber,
+      attempts >= 3
+        ? "Du hast alle drei Ziehversuche für diesen Platz genutzt."
+        : ""
+    );
+  }
+
+  function setMissionLoading(slotNumber, loading, action = "draw") {
+    const elements = missionSlots[slotNumber];
+    if (!elements) return;
+
+    if (action === "draw" && elements.draw) {
+      elements.draw.disabled = loading;
+      elements.draw.textContent = loading
+        ? "KARTE WIRD GEZOGEN ..."
+        : missionState[slotNumber].attempts > 0
+          ? "NEUE KARTE ZIEHEN"
+          : "KARTE ZIEHEN";
+    }
+
+    if (action === "resolve") {
+      if (elements.accept) elements.accept.disabled = loading;
+      if (elements.reject) elements.reject.disabled = loading;
+    }
+  }
+
+  async function drawMission(slotNumber) {
+    const elements = missionSlots[slotNumber];
+    if (!elements || !inviteToken) return;
+
+    if (missionState[slotNumber].accepted) return;
+
+    setMissionLoading(slotNumber, true, "draw");
+    setMissionMessage(slotNumber, "");
+
+    try {
+      const response = await callBirthdayApi({
+        action: "draw_mission",
+        token: inviteToken,
+        slot: slotNumber,
+      });
+
+      const mission = response.mission;
+
+      if (!mission || !mission.challenge) {
+        throw new Error("Die gezogene Mission konnte nicht geladen werden.");
+      }
+
+      if (mission.success === false) {
+        throw new Error(mission.error || "Es konnte keine Karte gezogen werden.");
+      }
+
+      showMissionCard(
+        slotNumber,
+        mission.challenge,
+        mission.attempts,
+        false
+      );
+    } catch (error) {
+      console.error(`Mission ${slotNumber} draw failed:`, error);
+
+      setMissionMessage(
+        slotNumber,
+        error.message || "Die Karte konnte nicht gezogen werden.",
+        true
+      );
+
+      // Bei ausgeschöpften Versuchen keine weiteren Ziehungen zulassen.
+      if (
+        /drei|3 versuch|maximal|keine weiteren/i.test(error.message || "")
+      ) {
+        missionState[slotNumber].attempts = 3;
+        resetMissionSlot(slotNumber, 3);
+        setMissionMessage(slotNumber, error.message, true);
+      }
+    } finally {
+      setMissionLoading(slotNumber, false, "draw");
+    }
+  }
+
+  async function resolveMission(slotNumber, decision) {
+    const elements = missionSlots[slotNumber];
+    if (!elements || !inviteToken) return;
+
+    if (!missionState[slotNumber].challenge) return;
+
+    setMissionLoading(slotNumber, true, "resolve");
+    setMissionMessage(slotNumber, "");
+
+    try {
+      const response = await callBirthdayApi({
+        action: "resolve_mission",
+        token: inviteToken,
+        slot: slotNumber,
+        decision,
+      });
+
+      const result = response.result;
+
+      if (!result || result.success === false) {
+        throw new Error(
+          result?.error || "Deine Entscheidung konnte nicht gespeichert werden."
+        );
+      }
+
+      if (decision === "accept") {
+        missionState[slotNumber].accepted = true;
+        missionState[slotNumber].pending = false;
+
+        showMissionCard(
+          slotNumber,
+          missionState[slotNumber].challenge,
+          missionState[slotNumber].attempts,
+          true
+        );
+      } else {
+        const previousAttempts = missionState[slotNumber].attempts;
+
+        resetMissionSlot(slotNumber, previousAttempts);
+
+        setMissionMessage(
+          slotNumber,
+          result.message || "Die Karte wurde abgelehnt. Ziehe eine neue!"
+        );
+      }
+    } catch (error) {
+      console.error(`Mission ${slotNumber} resolve failed:`, error);
+
+      setMissionMessage(
+        slotNumber,
+        error.message || "Deine Entscheidung konnte nicht gespeichert werden.",
+        true
+      );
+    } finally {
+      setMissionLoading(slotNumber, false, "resolve");
+    }
+  }
+
+  async function loadMissions() {
+    if (!inviteToken || !mysterySection) return;
+
+    mysterySection.hidden = false;
+
+    if (mysteryWelcome && guestName) {
+      mysteryWelcome.textContent = guestName.textContent;
+    }
+
+    resetMissionSlot(1);
+    resetMissionSlot(2);
+
+    try {
+      const response = await callBirthdayApi({
+        action: "get_missions",
+        token: inviteToken,
+      });
+
+      const missions = response.missions || [];
+
+      missions.forEach((mission) => {
+        const slotNumber = Number(mission.mission_slot);
+
+        if (![1, 2].includes(slotNumber) || !mission.challenge) return;
+
+        const accepted = mission.status === "accepted";
+
+        showMissionCard(
+          slotNumber,
+          mission.challenge,
+          mission.attempts || 0,
+          accepted
+        );
+      });
+    } catch (error) {
+      console.error("Loading missions failed:", error);
+
+      setMissionMessage(
+        1,
+        "Deine Missionen konnten gerade nicht geladen werden. Bitte lade die Seite erneut.",
+        true
+      );
+
+      setMissionMessage(
+        2,
+        "Die Missionsübersicht ist momentan nicht erreichbar.",
+        true
+      );
+    }
+  }
+
+  // Buttons für beide Missionskarten verbinden
+  [1, 2].forEach((slotNumber) => {
+    const elements = missionSlots[slotNumber];
+    if (!elements) return;
+
+    if (elements.draw) {
+      elements.draw.addEventListener("click", () => {
+        drawMission(slotNumber);
+      });
+    }
+
+    if (elements.reject) {
+      elements.reject.addEventListener("click", () => {
+        resolveMission(slotNumber, "reject");
+      });
+    }
+
+    if (elements.accept) {
+      elements.accept.addEventListener("click", () => {
+        resolveMission(slotNumber, "accept");
+      });
+    }
+  });
+
+  // ==========================================
+  // RSVP LADEN
+  // ==========================================
+
   async function loadRsvp() {
     if (!inviteToken) {
       showNoInvite();
@@ -193,7 +603,11 @@ document.addEventListener("DOMContentLoaded", () => {
         token: inviteToken,
       });
 
-      guestName.textContent = `Willkommen, ${result.guest}!`;
+      const displayName = result.guest || result.display_name || "Gast";
+
+      if (guestName) {
+        guestName.textContent = `Willkommen, ${displayName}!`;
+      }
 
       if (result.rsvp) {
         attendanceInput.value = result.rsvp.attendance || "";
@@ -212,87 +626,105 @@ document.addEventListener("DOMContentLoaded", () => {
         showStatus("Deine bisherige Anmeldung wurde geladen.");
       } else {
         attendanceInput.value = "";
+        messageInput.value = "";
         showStatus("Du bist noch nicht angemeldet.");
       }
 
       updateOvernightVisibility();
       showForm();
+
+      // Mystery Deck erst nach erfolgreicher Prüfung des Einladungscodes laden.
+      await loadMissions();
+
     } catch (error) {
       console.error("RSVP loading failed:", error);
 
-      rsvpLoading.hidden = true;
-      rsvpFormCard.hidden = true;
-      rsvpNoInvite.hidden = false;
+      if (rsvpLoading) rsvpLoading.hidden = true;
+      if (rsvpFormCard) rsvpFormCard.hidden = true;
+      if (rsvpNoInvite) rsvpNoInvite.hidden = false;
 
-      const message = rsvpNoInvite.querySelector("small");
+      const message = rsvpNoInvite?.querySelector("small");
 
       if (message) {
         message.textContent =
           error.message === "Ungültiger Einladungslink."
             ? "Dieser Einladungslink ist ungültig. Bitte kontaktiere Timon."
-            : "Die Anmeldung konnte gerade nicht geladen werden. Bitte versuche es später erneut.";
+            : "Die Einladung konnte gerade nicht geladen werden. Bitte versuche es später erneut.";
       }
     }
   }
 
-  // Auswahl der Übernachtung an die Teilnahme koppeln
-  attendanceInput.addEventListener("change", updateOvernightVisibility);
+  // ==========================================
+  // RSVP EVENTS
+  // ==========================================
 
-  // Anmeldung speichern
-  rsvpForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  if (attendanceInput) {
+    attendanceInput.addEventListener("change", updateOvernightVisibility);
+  }
 
-    const attendance = attendanceInput.value;
+  if (rsvpForm) {
+    rsvpForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-    if (!["yes", "no"].includes(attendance)) {
-      showStatus("Bitte wähle aus, ob du dabei bist.", true);
-      return;
-    }
+      const attendance = attendanceInput.value;
 
-    const selectedOvernight = rsvpForm.querySelector(
-      'input[name="overnight"]:checked'
-    );
+      if (!["yes", "no"].includes(attendance)) {
+        showStatus("Bitte wähle aus, ob du dabei bist.", true);
+        return;
+      }
 
-    const overnight =
-      attendance === "yes" &&
-      selectedOvernight &&
-      selectedOvernight.value === "yes";
-
-    const message = messageInput.value.trim();
-
-    submitButton.disabled = true;
-    submitButton.textContent = "WIRD GESPEICHERT ...";
-    showStatus("");
-
-    try {
-      await callBirthdayApi({
-        action: "save_rsvp",
-        token: inviteToken,
-        attendance,
-        overnight,
-        message,
-      });
-
-      showStatus(
-        attendance === "yes"
-          ? "Deine Anmeldung wurde erfolgreich gespeichert. Wir freuen uns auf dich!"
-          : "Deine Absage wurde gespeichert. Schade, dass du nicht dabei sein kannst."
+      const selectedOvernight = rsvpForm.querySelector(
+        'input[name="overnight"]:checked'
       );
 
-      submitButton.textContent = "ÄNDERUNGEN SPEICHERN ↗";
-    } catch (error) {
-      console.error("RSVP saving failed:", error);
-      showStatus(
-        error.message || "Deine Anmeldung konnte nicht gespeichert werden.",
-        true
-      );
-      submitButton.textContent = "ERNEUT VERSUCHEN ↗";
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
+      const overnight =
+        attendance === "yes" &&
+        selectedOvernight &&
+        selectedOvernight.value === "yes";
 
-  // RSVP nur mit persönlichem Link laden
+      const message = messageInput.value.trim();
+
+      submitButton.disabled = true;
+      submitButton.textContent = "WIRD GESPEICHERT ...";
+      showStatus("");
+
+      try {
+        await callBirthdayApi({
+          action: "save_rsvp",
+          token: inviteToken,
+          attendance,
+          overnight,
+          message,
+        });
+
+        showStatus(
+          attendance === "yes"
+            ? "Deine Anmeldung wurde erfolgreich gespeichert. Wir freuen uns auf dich!"
+            : "Deine Absage wurde gespeichert. Schade, dass du nicht dabei sein kannst."
+        );
+
+        submitButton.textContent = "ÄNDERUNGEN SPEICHERN ↗";
+
+      } catch (error) {
+        console.error("RSVP saving failed:", error);
+
+        showStatus(
+          error.message || "Deine Anmeldung konnte nicht gespeichert werden.",
+          true
+        );
+
+        submitButton.textContent = "ERNEUT VERSUCHEN ↗";
+
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  }
+
+  // ==========================================
+  // START
+  // ==========================================
+
   if (inviteToken) {
     loadRsvp();
   } else {
