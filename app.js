@@ -274,7 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const artwork = elements.artwork;
     const code = String(challenge?.code || "").trim().toUpperCase();
 
-    // Nur gültige Kartencodes C01 bis C30 zulassen.
     if (!/^C(?:0[1-9]|[12][0-9]|30)$/.test(code)) {
       artwork.hidden = true;
       artwork.removeAttribute("src");
@@ -288,7 +287,6 @@ document.addEventListener("DOMContentLoaded", () => {
     artwork.alt = `Fantasy-Illustration der Mission ${code}`;
     artwork.hidden = false;
 
-    // Fehler beim Laden eines Bildes abfangen.
     artwork.onerror = () => {
       artwork.hidden = true;
       console.error(`Missionsbild konnte nicht geladen werden: ${imagePath}`);
@@ -298,7 +296,6 @@ document.addEventListener("DOMContentLoaded", () => {
       artwork.hidden = false;
     };
 
-    // Bild nur neu laden, wenn sich der Pfad geändert hat.
     if (artwork.getAttribute("src") !== imagePath) {
       artwork.src = imagePath;
     }
@@ -350,7 +347,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (elements.back) elements.back.hidden = true;
     if (elements.front) elements.front.hidden = false;
 
-    // Passendes Fantasy-Bild anhand des Kartencodes laden.
     loadMissionArtwork(slotNumber, challenge);
 
     if (elements.category) {
@@ -408,7 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (elements.back) elements.back.hidden = false;
     if (elements.front) elements.front.hidden = true;
 
-    // Altes Bild entfernen, solange keine Mission angezeigt wird.
     if (elements.artwork) {
       elements.artwork.hidden = true;
       elements.artwork.removeAttribute("src");
@@ -486,22 +481,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const mission = response.mission;
 
-      if (!mission || !mission.challenge) {
-        throw new Error("Die gezogene Mission konnte nicht geladen werden.");
-      }
-
-      if (mission.success === false) {
+      if (mission && mission.success === false) {
         throw new Error(
           mission.error || "Es konnte keine Karte gezogen werden."
         );
       }
 
+      if (!mission || !mission.challenge) {
+        throw new Error("Die gezogene Mission konnte nicht geladen werden.");
+      }
+
+      const attempts = Number(mission.attempts) || 0;
+
       showMissionCard(
         slotNumber,
         mission.challenge,
-        mission.attempts,
+        attempts,
         false
       );
+
+      // NEU:
+      // Beim dritten und letzten Ziehversuch wird die Karte
+      // automatisch angenommen und in Supabase gespeichert.
+      if (attempts >= 3) {
+        setMissionMessage(
+          slotNumber,
+          "Das war deine letzte Chance! Deine Mission wird automatisch angenommen ..."
+        );
+
+        await resolveMission(slotNumber, "accept", true);
+      }
 
     } catch (error) {
       console.error(`Mission ${slotNumber} draw failed:`, error);
@@ -529,7 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // MISSIONEN: ANNEHMEN ODER ABLEHNEN
   // ==========================================
 
-  async function resolveMission(slotNumber, decision) {
+  async function resolveMission(slotNumber, decision, automatic = false) {
     const elements = missionSlots[slotNumber];
     if (!elements || !inviteToken) return;
 
@@ -565,6 +574,14 @@ document.addEventListener("DOMContentLoaded", () => {
           missionState[slotNumber].attempts,
           true
         );
+
+        // Besondere Meldung bei automatischer Annahme.
+        if (automatic) {
+          setMissionMessage(
+            slotNumber,
+            "Deine letzte Karte wurde automatisch angenommen. Diese Mission gehört jetzt dir!"
+          );
+        }
 
       } else {
         const previousAttempts = missionState[slotNumber].attempts;
@@ -730,7 +747,6 @@ document.addEventListener("DOMContentLoaded", () => {
       updateOvernightVisibility();
       showForm();
 
-      // Mystery Deck erst nach erfolgreicher Prüfung des Einladungscodes laden.
       await loadMissions();
 
     } catch (error) {
