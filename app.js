@@ -260,6 +260,10 @@ document.addEventListener("DOMContentLoaded", () => {
     2: { attempts: 0, challenge: null, accepted: false, pending: false },
   };
 
+  // ==========================================
+  // MISSIONEN: STATUS UND ANZEIGE
+  // ==========================================
+
   function setMissionMessage(slotNumber, message, isError = false) {
     const elements = missionSlots[slotNumber];
     if (!elements || !elements.message) return;
@@ -320,6 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (elements.attempts) {
       const remaining = Math.max(0, 3 - missionState[slotNumber].attempts);
+
       elements.attempts.textContent = accepted
         ? "MISSION GESICHERT"
         : `${remaining} neue ${remaining === 1 ? "Chance" : "Chancen"} verfügbar`;
@@ -332,6 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     setMissionButtons(slotNumber, accepted ? "accepted" : "actions");
+
     setMissionMessage(
       slotNumber,
       accepted
@@ -361,6 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (elements.attempts) {
       const remaining = Math.max(0, 3 - attempts);
+
       elements.attempts.textContent =
         `${remaining} ${remaining === 1 ? "Versuch" : "Versuche"} verfügbar`;
     }
@@ -370,6 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (elements.draw) {
       elements.draw.textContent =
         attempts > 0 ? "NEUE KARTE ZIEHEN" : "KARTE ZIEHEN";
+
       elements.draw.disabled = attempts >= 3;
     }
 
@@ -387,6 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (action === "draw" && elements.draw) {
       elements.draw.disabled = loading;
+
       elements.draw.textContent = loading
         ? "KARTE WIRD GEZOGEN ..."
         : missionState[slotNumber].attempts > 0
@@ -399,6 +408,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (elements.reject) elements.reject.disabled = loading;
     }
   }
+
+  // ==========================================
+  // MISSIONEN: KARTE ZIEHEN
+  // ==========================================
 
   async function drawMission(slotNumber) {
     const elements = missionSlots[slotNumber];
@@ -423,7 +436,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (mission.success === false) {
-        throw new Error(mission.error || "Es konnte keine Karte gezogen werden.");
+        throw new Error(
+          mission.error || "Es konnte keine Karte gezogen werden."
+        );
       }
 
       showMissionCard(
@@ -432,6 +447,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mission.attempts,
         false
       );
+
     } catch (error) {
       console.error(`Mission ${slotNumber} draw failed:`, error);
 
@@ -441,7 +457,6 @@ document.addEventListener("DOMContentLoaded", () => {
         true
       );
 
-      // Bei ausgeschöpften Versuchen keine weiteren Ziehungen zulassen.
       if (
         /drei|3 versuch|maximal|keine weiteren/i.test(error.message || "")
       ) {
@@ -449,10 +464,15 @@ document.addEventListener("DOMContentLoaded", () => {
         resetMissionSlot(slotNumber, 3);
         setMissionMessage(slotNumber, error.message, true);
       }
+
     } finally {
       setMissionLoading(slotNumber, false, "draw");
     }
   }
+
+  // ==========================================
+  // MISSIONEN: ANNEHMEN ODER ABLEHNEN
+  // ==========================================
 
   async function resolveMission(slotNumber, decision) {
     const elements = missionSlots[slotNumber];
@@ -475,7 +495,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!result || result.success === false) {
         throw new Error(
-          result?.error || "Deine Entscheidung konnte nicht gespeichert werden."
+          result?.error ||
+          "Deine Entscheidung konnte nicht gespeichert werden."
         );
       }
 
@@ -489,6 +510,7 @@ document.addEventListener("DOMContentLoaded", () => {
           missionState[slotNumber].attempts,
           true
         );
+
       } else {
         const previousAttempts = missionState[slotNumber].attempts;
 
@@ -499,18 +521,25 @@ document.addEventListener("DOMContentLoaded", () => {
           result.message || "Die Karte wurde abgelehnt. Ziehe eine neue!"
         );
       }
+
     } catch (error) {
       console.error(`Mission ${slotNumber} resolve failed:`, error);
 
       setMissionMessage(
         slotNumber,
-        error.message || "Deine Entscheidung konnte nicht gespeichert werden.",
+        error.message ||
+          "Deine Entscheidung konnte nicht gespeichert werden.",
         true
       );
+
     } finally {
       setMissionLoading(slotNumber, false, "resolve");
     }
   }
+
+  // ==========================================
+  // MISSIONEN: BEREITS GEZOGENE KARTEN LADEN
+  // ==========================================
 
   async function loadMissions() {
     if (!inviteToken || !mysterySection) return;
@@ -535,17 +564,25 @@ document.addEventListener("DOMContentLoaded", () => {
       missions.forEach((mission) => {
         const slotNumber = Number(mission.mission_slot);
 
-        if (![1, 2].includes(slotNumber) || !mission.challenge) return;
+        if (![1, 2].includes(slotNumber)) return;
+
+        const attempts = Number(mission.attempts) || 0;
+
+        if (!mission.challenge || mission.status === "empty") {
+          resetMissionSlot(slotNumber, attempts);
+          return;
+        }
 
         const accepted = mission.status === "accepted";
 
         showMissionCard(
           slotNumber,
           mission.challenge,
-          mission.attempts || 0,
+          attempts,
           accepted
         );
       });
+
     } catch (error) {
       console.error("Loading missions failed:", error);
 
@@ -563,7 +600,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Buttons für beide Missionskarten verbinden
+  // ==========================================
+  // MISSIONEN: BUTTONS VERBINDEN
+  // ==========================================
+
   [1, 2].forEach((slotNumber) => {
     const elements = missionSlots[slotNumber];
     if (!elements) return;
@@ -624,9 +664,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         showStatus("Deine bisherige Anmeldung wurde geladen.");
+
       } else {
         attendanceInput.value = "";
         messageInput.value = "";
+
         showStatus("Du bist noch nicht angemeldet.");
       }
 
@@ -647,6 +689,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (message) {
         message.textContent =
+          error.message === "Ungültiger Einladungscode" ||
           error.message === "Ungültiger Einladungslink."
             ? "Dieser Einladungslink ist ungültig. Bitte kontaktiere Timon."
             : "Die Einladung konnte gerade nicht geladen werden. Bitte versuche es später erneut.";
