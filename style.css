@@ -1327,3 +1327,270 @@ a {
     transform: none;
   }
 }
+
+
+/* ==========================================
+   MYSTERY DECK – FANTASY-KARTENILLUSTRATIONEN
+   ========================================== */
+
+/* Kartenformat: klassisches Fantasy-Sammelkartenformat 2:3 */
+
+.mission-card {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #111115;
+  border: 2px solid rgba(215,173,101,.8);
+  border-radius: 5px;
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.5),
+    0 0 25px rgba(215,173,101,.08),
+    inset 0 0 20px rgba(0,0,0,.4);
+}
+
+/* Dekorative Kartenecken */
+
+.mission-card::before,
+.mission-card::after {
+  z-index: 5;
+  color: rgba(215,173,101,.8);
+  font-size: 23px;
+  text-shadow: 0 0 12px rgba(215,173,101,.5);
+}
+
+.mission-card::before {
+  top: 10px;
+  left: 12px;
+}
+
+.mission-card::after {
+  right: 12px;
+  bottom: 10px;
+}
+
+/* Rückseite der Karte */
+
+.mission-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, rgba(215,173,101,.2), transparent 60%),
+    linear-gradient(145deg, #302a31, #111115);
+  border: 8px solid rgba(215,173,101,.12);
+  outline: 1px solid rgba(215,173,101,.4);
+  outline-offset: -14px;
+}
+
+/* Vorderseite */
+
+.mission-card-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #111115;
+}
+
+/* Fantasy-Illustration */
+
+.mission-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .7s ease;
+}
+
+/* Dezenter Zoom beim Anzeigen */
+
+.mission-card-front:hover .mission-artwork {
+  transform: scale(1.035);
+}
+
+/* Dunkler Verlauf für gut lesbare Texte */
+
+.mission-card-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10,10,14,.12) 0%,
+      rgba(10,10,14,0) 28%,
+      rgba(10,10,14,.2) 42%,
+      rgba(10,10,14,.88) 68%,
+      rgba(10,10,14,.98) 100%
+    );
+}
+
+/* Innerer Kartenrahmen */
+
+.mission-card-front::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 3;
+  border: 1px solid rgba(215,173,101,.55);
+  box-shadow:
+    inset 0 0 15px rgba(0,0,0,.25),
+    0 0 12px rgba(0,0,0,.2);
+  pointer-events: none;
+}
+
+/* Alle Kartentexte über Bild und Verlauf */
+
+.mission-card-front > *:not(.mission-artwork) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Kategorie */
+
+.mission-category {
+  align-self: center;
+  display: inline-block;
+  max-width: calc(100% - 35px);
+  margin: 0 auto 13px;
+  padding: 7px 12px;
+  color: #17130e;
+  background: linear-gradient(135deg, #f0d49b, var(--gold));
+  border: 1px solid rgba(255,255,255,.25);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,.35);
+}
+
+/* Missionstitel */
+
+.mission-card-front h3 {
+  width: 100%;
+  margin: 0 auto 12px;
+  padding: 0 22px;
+  color: #fff4dc;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 2.5vw, 29px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.5px;
+  text-align: center;
+  text-shadow:
+    0 2px 5px rgba(0,0,0,.9),
+    0 0 18px rgba(0,0,0,.8);
+  overflow-wrap: anywhere;
+}
+
+/* Missionsbeschreibung */
+
+.mission-card-front p {
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto 17px;
+  padding: 0 22px;
+  color: rgba(255,247,231,.9);
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
+  text-shadow: 0 2px 5px rgba(0,0,0,.95);
+  white-space: pre-line;
+}
+
+/* Kartennummer */
+
+.mission-card-code {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(215,173,101,.65);
+  color: var(--gold);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 5px rgba(0,0,0,.9);
+}
+
+/* Kartenanimation */
+
+.mission-card-front {
+  animation: fantasyCardReveal .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes fantasyCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Kartenbereich auf kleineren Bildschirmen */
+
+@media (max-width: 800px) {
+  .mission-card {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-card {
+    max-width: 360px;
+  }
+
+  .mission-card-front h3 {
+    font-size: 27px;
+  }
+
+  .mission-card-front p {
+    font-size: 12px;
+    max-width: 320px;
+  }
+}
+
+/* Barrierefreiheit */
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-card-front,
+  .mission-artwork {
+    animation: none;
+    transition: none;
+  }
+
+  .mission-card-front:hover .mission-artwork {
+    transform: none;
+  }
+}
