@@ -919,3 +919,411 @@ a {
     transition-duration: .01ms !important;
   }
 }
+
+/* MYSTERY DECK – GEHEIME MISSIONSKARTEN */
+
+.mystery-section {
+  overflow: hidden;
+}
+
+.mystery-section > .section-intro {
+  margin-bottom: 35px;
+}
+
+.mystery-welcome {
+  max-width: 850px;
+  margin: 0 auto 55px;
+  padding: 28px 30px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(215,173,101,.12), transparent 70%),
+    rgba(16,16,19,.65);
+  border-top: 1px solid rgba(215,173,101,.35);
+  border-bottom: 1px solid rgba(215,173,101,.35);
+}
+
+.mystery-welcome > span,
+.mystery-footer > span {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.mystery-welcome h3 {
+  margin: 12px 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.mystery-welcome p,
+.mystery-footer p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mystery-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.mission-slot {
+  min-width: 0;
+  padding: 25px;
+  background: linear-gradient(155deg, #24232b, #151519 75%);
+  border: 1px solid rgba(215,173,101,.24);
+  box-shadow: 0 25px 65px rgba(0,0,0,.24);
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+
+.mission-slot:hover {
+  border-color: rgba(215,173,101,.55);
+  transform: translateY(-4px);
+  box-shadow: 0 30px 75px rgba(0,0,0,.32);
+}
+
+.mission-slot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.mission-slot-header > span:first-child {
+  color: var(--gold);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.mission-status {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-align: right;
+}
+
+.mission-card {
+  position: relative;
+  display: flex;
+  min-height: 350px;
+  padding: 25px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(215,173,101,.13), transparent 58%),
+    linear-gradient(145deg, #302a31, #17171c 75%);
+  border: 1px solid rgba(215,173,101,.55);
+  box-shadow: inset 0 0 35px rgba(0,0,0,.28), 0 15px 35px rgba(0,0,0,.25);
+}
+
+.mission-card::before,
+.mission-card::after {
+  content: "✦";
+  position: absolute;
+  color: rgba(215,173,101,.35);
+  font-size: 25px;
+  pointer-events: none;
+}
+
+.mission-card::before {
+  top: 14px;
+  left: 17px;
+}
+
+.mission-card::after {
+  right: 17px;
+  bottom: 14px;
+}
+
+.mission-card-back,
+.mission-card-front {
+  width: 100%;
+  animation: missionReveal .45s ease both;
+}
+
+.mission-card-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mission-card-symbol {
+  width: 100px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+  color: #17130e;
+  background: linear-gradient(145deg, #f0d49b, var(--gold));
+  border: 5px double rgba(23,19,14,.55);
+  outline: 1px solid rgba(215,173,101,.65);
+  outline-offset: 7px;
+  box-shadow: 9px 9px 0 rgba(232,92,81,.8), 0 15px 35px rgba(0,0,0,.3);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  transform: rotate(-4deg);
+}
+
+.mission-card-back p {
+  color: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.mission-card-back small {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mission-card-front {
+  position: relative;
+  z-index: 1;
+}
+
+.mission-category {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 7px 12px;
+  color: #17130e;
+  background: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.mission-card-front h3 {
+  margin: 0 0 18px;
+  color: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(23px, 3vw, 31px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.mission-card-front p {
+  max-width: 440px;
+  margin: 0 auto 25px;
+  color: #d0cabe;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.mission-card-code {
+  display: inline-block;
+  padding-top: 12px;
+  border-top: 1px solid rgba(215,173,101,.35);
+  color: var(--gold);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+@keyframes missionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mission-attempts {
+  min-height: 34px;
+  margin: 19px 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.mission-draw-button,
+.mission-reject-button,
+.mission-accept-button {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s, transform .25s, opacity .25s;
+}
+
+.mission-draw-button {
+  color: #17130e;
+  background: var(--gold);
+}
+
+.mission-draw-button:hover,
+.mission-accept-button:hover {
+  background: var(--cream);
+  transform: translateY(-2px);
+}
+
+.mission-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mission-reject-button {
+  color: var(--cream);
+  background: transparent;
+  border-color: rgba(232,92,81,.65);
+}
+
+.mission-reject-button:hover {
+  color: white;
+  background: rgba(232,92,81,.18);
+  border-color: var(--red);
+}
+
+.mission-accept-button {
+  color: #17130e;
+  background: var(--gold);
+}
+
+.mission-draw-button:disabled,
+.mission-reject-button:disabled,
+.mission-accept-button:disabled {
+  opacity: .45;
+  cursor: wait;
+  transform: none;
+}
+
+.mission-accepted {
+  margin-top: 15px;
+  padding: 17px 15px;
+  text-align: center;
+  background: rgba(131,182,138,.09);
+  border: 1px solid rgba(131,182,138,.4);
+}
+
+.mission-accepted > span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--green);
+  font-size: 23px;
+}
+
+.mission-accepted strong {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.mission-accepted p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mission-status-message {
+  min-height: 22px;
+  margin-top: 12px;
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.mission-status-message.error {
+  color: var(--red);
+}
+
+.mystery-footer {
+  max-width: 850px;
+  margin: 55px auto 0;
+  text-align: center;
+}
+
+.mystery-footer p {
+  margin-top: 10px;
+}
+
+/* MYSTERY DECK – SMARTPHONE UND TABLET */
+
+@media (max-width: 800px) {
+  .mystery-slots {
+    gap: 18px;
+  }
+
+  .mission-slot {
+    padding: 18px;
+  }
+
+  .mission-card {
+    min-height: 330px;
+    padding: 20px;
+  }
+
+  .mission-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .mystery-slots {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+
+  .mission-slot {
+    padding: 20px;
+  }
+
+  .mission-card {
+    min-height: 320px;
+  }
+
+  .mission-card-front h3 {
+    font-size: 27px;
+  }
+
+  .mystery-welcome {
+    padding: 24px 18px;
+    margin-bottom: 38px;
+  }
+
+  .mystery-footer {
+    margin-top: 38px;
+  }
+}
+
+/* MYSTERY DECK – REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-card-back,
+  .mission-card-front {
+    animation: none;
+  }
+
+  .mission-slot:hover {
+    transform: none;
+  }
+}
