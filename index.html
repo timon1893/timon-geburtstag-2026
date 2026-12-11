@@ -130,23 +130,129 @@
     </section>
 
     <!-- MYSTERY DECK -->
-    <section class="section mystery-section">
-      <div class="section-label">04 / THE MYSTERY DECK</div>
+    <section class="section mystery-section" id="mysterySection" hidden>
+      <div class="section-label">04 / DAS GEHEIME MISSION-DECK</div>
 
       <h2>Zwei Karten.<br><span>Deine Mission.</span></h2>
 
       <p class="section-intro">
-        Zwei geheime Challenges warten auf dich.
-        Ziehe deine Karten und entscheide dich für oder gegen sie.
-        Pro Karte kannst du maximal zweimal eine neue Challenge ziehen.
-        Sichere dir anschließend deine persönlichen Missionen.
+        Zwei geheime Missionen warten auf dich.
+        Ziehe deine Karten und entscheide selbst.
+        Du hast pro Karte maximal drei Ziehungsversuche.
+        Angenommene Missionen gehören dir – ohne Ausreden!
       </p>
 
-      <div class="mystery-card">
-        <div class="mystery-symbol">?</div>
-        <h3>YOUR SECRET MISSION</h3>
-        <p>Deine Karten bleiben geheim. Deine Mission beginnt erst am Partyabend.</p>
-        <span>COMING SOON</span>
+      <div class="mystery-welcome">
+        <span>GEHEIME OPERATION</span>
+        <h3>Dein Auftrag wartet.</h3>
+        <p>Niemand muss wissen, was du vorhast. Noch nicht.</p>
+      </div>
+
+      <div class="mystery-slots">
+
+        <!-- MISSION 1 -->
+        <article class="mission-slot" id="missionSlot1">
+          <div class="mission-slot-header">
+            <span>KARTE 01</span>
+            <span class="mission-status" id="missionStatus1">NOCH NICHT GEZOGEN</span>
+          </div>
+
+          <div class="mission-card" id="missionCard1">
+            <div class="mission-card-back" id="missionBack1">
+              <div class="mission-card-symbol">?</div>
+              <p>DEINE GEHEIME MISSION</p>
+              <small>Nur du kennst deinen Auftrag.</small>
+            </div>
+
+            <div class="mission-card-front" id="missionFront1" hidden>
+              <span class="mission-category" id="missionCategory1"></span>
+              <h3 id="missionTitle1"></h3>
+              <p id="missionDescription1"></p>
+              <span class="mission-card-code" id="missionCode1"></span>
+            </div>
+          </div>
+
+          <p class="mission-attempts" id="missionAttempts1">
+            Noch kein Versuch unternommen.
+          </p>
+
+          <button type="button" class="mission-draw-button" id="missionDraw1">
+            GEHEIME KARTE ZIEHEN ↗
+          </button>
+
+          <div class="mission-actions" id="missionActions1" hidden>
+            <button type="button" class="mission-reject-button" id="missionReject1">
+              ANDERE KARTE ZIEHEN
+            </button>
+            <button type="button" class="mission-accept-button" id="missionAccept1">
+              ICH NEHME DIE MISSION AN
+            </button>
+          </div>
+
+          <div class="mission-accepted" id="missionAccepted1" hidden>
+            <span>✓</span>
+            <strong>MISSION ANGENOMMEN</strong>
+            <p>Dein Auftrag ist verbindlich. Viel Erfolg!</p>
+          </div>
+
+          <p class="mission-status-message" id="missionMessage1"
+             role="status" aria-live="polite"></p>
+        </article>
+
+        <!-- MISSION 2 -->
+        <article class="mission-slot" id="missionSlot2">
+          <div class="mission-slot-header">
+            <span>KARTE 02</span>
+            <span class="mission-status" id="missionStatus2">NOCH NICHT GEZOGEN</span>
+          </div>
+
+          <div class="mission-card" id="missionCard2">
+            <div class="mission-card-back" id="missionBack2">
+              <div class="mission-card-symbol">?</div>
+              <p>DEINE GEHEIME MISSION</p>
+              <small>Eine zweite Herausforderung wartet.</small>
+            </div>
+
+            <div class="mission-card-front" id="missionFront2" hidden>
+              <span class="mission-category" id="missionCategory2"></span>
+              <h3 id="missionTitle2"></h3>
+              <p id="missionDescription2"></p>
+              <span class="mission-card-code" id="missionCode2"></span>
+            </div>
+          </div>
+
+          <p class="mission-attempts" id="missionAttempts2">
+            Noch kein Versuch unternommen.
+          </p>
+
+          <button type="button" class="mission-draw-button" id="missionDraw2">
+            GEHEIME KARTE ZIEHEN ↗
+          </button>
+
+          <div class="mission-actions" id="missionActions2" hidden>
+            <button type="button" class="mission-reject-button" id="missionReject2">
+              ANDERE KARTE ZIEHEN
+            </button>
+            <button type="button" class="mission-accept-button" id="missionAccept2">
+              ICH NEHME DIE MISSION AN
+            </button>
+          </div>
+
+          <div class="mission-accepted" id="missionAccepted2" hidden>
+            <span>✓</span>
+            <strong>MISSION ANGENOMMEN</strong>
+            <p>Dein Auftrag ist verbindlich. Viel Erfolg!</p>
+          </div>
+
+          <p class="mission-status-message" id="missionMessage2"
+             role="status" aria-live="polite"></p>
+        </article>
+
+      </div>
+
+      <div class="mystery-footer">
+        <span>TOP SECRET</span>
+        <p>Deine Missionen bleiben geheim. Verrate niemandem deinen Auftrag!</p>
       </div>
     </section>
 
