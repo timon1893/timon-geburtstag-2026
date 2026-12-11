@@ -223,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card: document.getElementById("missionCard1"),
       back: document.getElementById("missionBack1"),
       front: document.getElementById("missionFront1"),
+      artwork: document.getElementById("missionArtwork1"),
       category: document.getElementById("missionCategory1"),
       title: document.getElementById("missionTitle1"),
       description: document.getElementById("missionDescription1"),
@@ -241,6 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card: document.getElementById("missionCard2"),
       back: document.getElementById("missionBack2"),
       front: document.getElementById("missionFront2"),
+      artwork: document.getElementById("missionArtwork2"),
       category: document.getElementById("missionCategory2"),
       title: document.getElementById("missionTitle2"),
       description: document.getElementById("missionDescription2"),
@@ -259,6 +261,48 @@ document.addEventListener("DOMContentLoaded", () => {
     1: { attempts: 0, challenge: null, accepted: false, pending: false },
     2: { attempts: 0, challenge: null, accepted: false, pending: false },
   };
+
+  // ==========================================
+  // FANTASY-KARTENBILDER LADEN
+  // ==========================================
+
+  function loadMissionArtwork(slotNumber, challenge) {
+    const elements = missionSlots[slotNumber];
+
+    if (!elements || !elements.artwork) return;
+
+    const artwork = elements.artwork;
+    const code = String(challenge?.code || "").trim().toUpperCase();
+
+    // Nur gültige Kartencodes C01 bis C30 zulassen.
+    if (!/^C(?:0[1-9]|[12][0-9]|30)$/.test(code)) {
+      artwork.hidden = true;
+      artwork.removeAttribute("src");
+
+      console.warn("Ungültiger Missionskarten-Code:", code);
+      return;
+    }
+
+    const imagePath = `assets/missions/${code}.png`;
+
+    artwork.alt = `Fantasy-Illustration der Mission ${code}`;
+    artwork.hidden = false;
+
+    // Fehler beim Laden eines Bildes abfangen.
+    artwork.onerror = () => {
+      artwork.hidden = true;
+      console.error(`Missionsbild konnte nicht geladen werden: ${imagePath}`);
+    };
+
+    artwork.onload = () => {
+      artwork.hidden = false;
+    };
+
+    // Bild nur neu laden, wenn sich der Pfad geändert hat.
+    if (artwork.getAttribute("src") !== imagePath) {
+      artwork.src = imagePath;
+    }
+  }
 
   // ==========================================
   // MISSIONEN: STATUS UND ANZEIGE
@@ -305,6 +349,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (elements.card) elements.card.hidden = false;
     if (elements.back) elements.back.hidden = true;
     if (elements.front) elements.front.hidden = false;
+
+    // Passendes Fantasy-Bild anhand des Kartencodes laden.
+    loadMissionArtwork(slotNumber, challenge);
 
     if (elements.category) {
       elements.category.textContent = challenge.category || "GEHEIME MISSION";
@@ -360,6 +407,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (elements.card) elements.card.hidden = true;
     if (elements.back) elements.back.hidden = false;
     if (elements.front) elements.front.hidden = true;
+
+    // Altes Bild entfernen, solange keine Mission angezeigt wird.
+    if (elements.artwork) {
+      elements.artwork.hidden = true;
+      elements.artwork.removeAttribute("src");
+      elements.artwork.onload = null;
+      elements.artwork.onerror = null;
+    }
 
     if (elements.status) {
       elements.status.textContent = "NOCH NICHT GEZOGEN";
