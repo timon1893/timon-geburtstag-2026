@@ -334,7 +334,38 @@ document.addEventListener("DOMContentLoaded", () => {
     if (elements.accept) elements.accept.disabled = false;
   }
 
-  function showMissionCard(slotNumber, challenge, attempts, accepted = false) {
+  // ==========================================
+  // NEUE KARTENANIMATION
+  // ==========================================
+
+  function playMissionRevealAnimation(slotNumber) {
+    const elements = missionSlots[slotNumber];
+
+    if (!elements || !elements.card) return;
+
+    const card = elements.card;
+
+    card.classList.remove("is-drawing", "is-revealing");
+
+    // Animation zuverlässig neu starten.
+    void card.offsetWidth;
+
+    requestAnimationFrame(() => {
+      card.classList.add("is-revealing");
+
+      setTimeout(() => {
+        card.classList.remove("is-revealing");
+      }, 1000);
+    });
+  }
+
+  function showMissionCard(
+    slotNumber,
+    challenge,
+    attempts,
+    accepted = false,
+    animateReveal = false
+  ) {
     const elements = missionSlots[slotNumber];
     if (!elements || !challenge) return;
 
@@ -387,11 +418,21 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "Diese Mission gehört jetzt dir. Sie kann nicht mehr geändert werden."
         : "Entscheide selbst: annehmen oder eine andere Karte ziehen."
     );
+
+    // Nur bei einer gerade neu gezogenen Karte animieren.
+    // Beim Laden bereits vorhandener Missionen bleibt die Animation aus.
+    if (animateReveal) {
+      playMissionRevealAnimation(slotNumber);
+    }
   }
 
   function resetMissionSlot(slotNumber, attempts = 0) {
     const elements = missionSlots[slotNumber];
     if (!elements) return;
+
+    if (elements.card) {
+      elements.card.classList.remove("is-drawing", "is-revealing");
+    }
 
     missionState[slotNumber] = {
       attempts,
@@ -451,6 +492,22 @@ document.addEventListener("DOMContentLoaded", () => {
         : missionState[slotNumber].attempts > 0
           ? "NEUE KARTE ZIEHEN"
           : "KARTE ZIEHEN";
+
+      // Während der Anfrage die verdeckte Karte einblenden
+      // und mit einem goldenen Puls animieren.
+      if (elements.card) {
+        if (loading) {
+          elements.card.hidden = false;
+          elements.card.classList.remove("is-revealing");
+
+          if (elements.back) elements.back.hidden = false;
+          if (elements.front) elements.front.hidden = true;
+
+          elements.card.classList.add("is-drawing");
+        } else {
+          elements.card.classList.remove("is-drawing");
+        }
+      }
     }
 
     if (action === "resolve") {
@@ -499,7 +556,8 @@ document.addEventListener("DOMContentLoaded", () => {
         slotNumber,
         mission.challenge,
         attempts,
-        autoAccepted
+        autoAccepted,
+        true
       );
 
       if (autoAccepted) {
@@ -643,6 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const accepted = mission.status === "accepted";
 
+        // Bereits gespeicherte Karten ohne Animation anzeigen.
         showMissionCard(
           slotNumber,
           mission.challenge,
