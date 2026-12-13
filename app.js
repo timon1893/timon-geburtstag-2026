@@ -335,7 +335,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // NEUE KARTENANIMATION
+  // MISSIONSKARTEN-ANIMATION
   // ==========================================
 
   function playMissionRevealAnimation(slotNumber) {
@@ -347,7 +347,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     card.classList.remove("is-drawing", "is-revealing");
 
-    // Animation zuverlässig neu starten.
     void card.offsetWidth;
 
     requestAnimationFrame(() => {
@@ -419,8 +418,6 @@ document.addEventListener("DOMContentLoaded", () => {
         : "Entscheide selbst: annehmen oder eine andere Karte ziehen."
     );
 
-    // Nur bei einer gerade neu gezogenen Karte animieren.
-    // Beim Laden bereits vorhandener Missionen bleibt die Animation aus.
     if (animateReveal) {
       playMissionRevealAnimation(slotNumber);
     }
@@ -493,8 +490,6 @@ document.addEventListener("DOMContentLoaded", () => {
           ? "NEUE KARTE ZIEHEN"
           : "KARTE ZIEHEN";
 
-      // Während der Anfrage die verdeckte Karte einblenden
-      // und mit einem goldenen Puls animieren.
       if (elements.card) {
         if (loading) {
           elements.card.hidden = false;
@@ -546,8 +541,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const attempts = Number(mission.attempts) || 0;
 
-      // Die Edge Function entscheidet serverseitig,
-      // ob die dritte Karte automatisch angenommen wurde.
       const autoAccepted =
         response.auto_accepted === true ||
         mission.auto_accepted === true;
@@ -701,7 +694,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const accepted = mission.status === "accepted";
 
-        // Bereits gespeicherte Karten ohne Animation anzeigen.
         showMissionCard(
           slotNumber,
           mission.challenge,
