@@ -1870,3 +1870,58 @@ a {
     transform: none;
   }
 }
+
+
+/* ==========================================
+   NOX – LEGENDARY HERO CARD
+   ========================================== */
+
+/* Besonderer goldener Rahmen für Nox */
+
+.player-card-hero {
+  border: 1px solid rgba(215,173,101,.85);
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.3),
+    0 0 18px rgba(215,173,101,.16),
+    inset 0 0 12px rgba(215,173,101,.06);
+}
+
+/* Goldener Hover-Effekt */
+
+.player-card-hero:hover {
+  border-color: #f0d49b;
+  box-shadow:
+    0 22px 50px rgba(0,0,0,.4),
+    0 0 28px rgba(215,173,101,.3);
+}
+
+/* Besondere Beschriftung */
+
+.player-card-hero .player-card-name {
+  color: #e6c77a;
+  border-top-color: rgba(215,173,101,.6);
+  background: linear-gradient(
+    180deg,
+    rgba(215,173,101,.09),
+    rgba(215,173,101,.02)
+  );
+}
+
+/* Legendary Companion Untertitel */
+
+.player-card-hero .player-card-name small {
+  display: block;
+  margin-top: 6px;
+  color: #d6b76b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+/* Nox' Sonderstellung auch beim Fokus per Tastatur */
+
+.player-card-hero:focus-visible {
+  outline: 2px solid #f0d49b;
+  outline-offset: 4px;
+}
