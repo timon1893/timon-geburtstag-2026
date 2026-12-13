@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // COUNTDOWN
   // ==========================================
 
-  const eventDate = new Date(2026, 11, 22, 18, 0, 0).getTime();
+  const eventDate = new Date(2026, 11, 22, 18, 30, 0).getTime();
 
   const daysElement = document.getElementById("days");
   const hoursElement = document.getElementById("hours");
