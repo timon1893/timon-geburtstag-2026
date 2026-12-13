@@ -122,10 +122,71 @@
         Und manche sollten besser nicht ans Spielbrett gelassen werden.
       </p>
 
-      <div class="players-placeholder">
-        <span>♟</span>
-        <p>PLAYER PROFILES</p>
-        <small>Die Spielerkarten werden bald enthüllt.</small>
+      <div class="players-grid">
+
+        <button type="button" class="player-card"
+          data-player-image="assets/players/bekky.png"
+          data-player-name="Bekky">
+          <img src="assets/players/bekky.png"
+            alt="Fantasy-Spielerkarte von Bekky"
+            loading="lazy">
+          <span class="player-card-name">BEKKY</span>
+        </button>
+
+        <button type="button" class="player-card"
+          data-player-image="assets/players/malte.png"
+          data-player-name="Malte">
+          <img src="assets/players/malte.png"
+            alt="Fantasy-Spielerkarte von Malte"
+            loading="lazy">
+          <span class="player-card-name">MALTE</span>
+        </button>
+
+        <button type="button" class="player-card"
+          data-player-image="assets/players/mias.png"
+          data-player-name="Mias">
+          <img src="assets/players/mias.png"
+            alt="Fantasy-Spielerkarte von Mias"
+            loading="lazy">
+          <span class="player-card-name">MIAS</span>
+        </button>
+
+        <button type="button" class="player-card"
+          data-player-image="assets/players/loulou.png"
+          data-player-name="Loulou">
+          <img src="assets/players/loulou.png"
+            alt="Fantasy-Spielerkarte von Loulou"
+            loading="lazy">
+          <span class="player-card-name">LOULOU</span>
+        </button>
+
+        <button type="button" class="player-card"
+          data-player-image="assets/players/vali.png"
+          data-player-name="Vali">
+          <img src="assets/players/vali.png"
+            alt="Fantasy-Spielerkarte von Vali"
+            loading="lazy">
+          <span class="player-card-name">VALI</span>
+        </button>
+
+        <button type="button" class="player-card"
+          data-player-image="assets/players/robin.png"
+          data-player-name="Robin">
+          <img src="assets/players/robin.png"
+            alt="Fantasy-Spielerkarte von Robin"
+            loading="lazy">
+          <span class="player-card-name">ROBIN</span>
+        </button>
+
+        <button type="button" class="player-card"
+          data-player-image="assets/players/timon.png"
+          data-player-name="Timon">
+          <img src="assets/players/timon.png"
+            alt="Fantasy-Spielerkarte von Timon"
+            loading="lazy">
+          <span class="player-card-name">TIMON</span>
+        </button>
+
       </div>
     </section>
 
@@ -389,6 +450,21 @@
     </section>
   </main>
 
+  <!-- PLAYER LIGHTBOX -->
+  <div class="player-lightbox" id="playerLightbox"
+       role="dialog" aria-modal="true"
+       aria-label="Spielerkarte" hidden>
+
+    <div class="player-lightbox-content">
+      <button type="button" class="player-lightbox-close"
+              id="playerLightboxClose"
+              aria-label="Spielerkarte schließen">×</button>
+
+      <img id="playerLightboxImage" src="" alt="">
+      <p id="playerLightboxName"></p>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <p>GAME NIGHT 2026</p>
     <span>ONE NIGHT. MANY GAMES. ZERO MERCY.</span>
@@ -396,5 +472,66 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+
+  <!-- PLAYER CARD INTERACTION -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const playerCards = document.querySelectorAll(".player-card");
+      const lightbox = document.getElementById("playerLightbox");
+      const lightboxImage = document.getElementById("playerLightboxImage");
+      const lightboxName = document.getElementById("playerLightboxName");
+      const closeButton = document.getElementById("playerLightboxClose");
+
+      if (!lightbox || !lightboxImage || !closeButton) return;
+
+      let previouslyFocusedElement = null;
+
+      function openPlayerCard(card) {
+        const imagePath = card.dataset.playerImage;
+        const playerName = card.dataset.playerName;
+
+        if (!imagePath) return;
+
+        previouslyFocusedElement = document.activeElement;
+
+        lightboxImage.src = imagePath;
+        lightboxImage.alt = "Fantasy-Spielerkarte von " + playerName;
+        lightboxName.textContent = playerName;
+
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+      }
+
+      function closePlayerCard() {
+        lightbox.hidden = true;
+        lightboxImage.src = "";
+        document.body.style.overflow = "";
+
+        if (previouslyFocusedElement) {
+          previouslyFocusedElement.focus();
+        }
+      }
+
+      playerCards.forEach((card) => {
+        card.addEventListener("click", () => openPlayerCard(card));
+      });
+
+      closeButton.addEventListener("click", closePlayerCard);
+
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+          closePlayerCard();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !lightbox.hidden) {
+          closePlayerCard();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
